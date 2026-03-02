@@ -1,0 +1,25 @@
+env: dev
+region: ap-south-1
+
+vpc:
+  cidr: 10.10.0.0/16
+  azs: 2
+  nat_gateways: 1
+
+database:
+  engine: mysql
+  version: "8.0"
+  instance_class: t3.micro
+  allocated_storage: 20
+  db_name: appdb
+  port: 3306
+
+lambda:
+  function_name: app-lambda-dev
+  handler: app.handler
+  memory_size: 512
+  timeout: 30
+  code_path: lambda
+  environment:
+    STAGE: dev
+    LOG_LEVEL: info  
