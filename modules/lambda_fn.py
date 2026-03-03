@@ -1,26 +1,15 @@
-from aws_cdk import (
-    Duration,
-    aws_lambda as _lambda,
-    aws_ec2 as ec2,
-)
-from constructs import Construct
+from aws_cdk import Duration
+from aws_cdk import aws_lambda as _lambda
 
-
-def create_lambda(
-    scope: Construct,
-    id: str,
-    config: dict,
-    vpc: ec2.IVpc | None = None,
-) -> _lambda.Function:
+def create_lambda(scope, name, lambda_cfg, env_vars, vpc):
     return _lambda.Function(
         scope,
-        id,
-        function_name=config["function_name"],
-        runtime=_lambda.Runtime.PYTHON_3_10,
-        handler=config["handler"],
-        code=_lambda.Code.from_asset(config.get("code_path", "lambda")),
-        memory_size=config.get("memory_size", 128),
-        timeout=Duration.seconds(config.get("timeout", 30)),
-        environment=config.get("environment", {}),
-        vpc=vpc,
+        name,
+        runtime=_lambda.Runtime.PYTHON_3_11,
+        handler=lambda_cfg["handler"],
+        code=_lambda.Code.from_asset(lambda_cfg["code_path"]),
+        memory_size=lambda_cfg["memory_size"],
+        timeout=Duration.seconds(lambda_cfg["timeout_seconds"]),
+        environment=env_vars,
+        vpc=vpc
     )

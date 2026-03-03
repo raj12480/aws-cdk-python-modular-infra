@@ -1,13 +1,17 @@
 from aws_cdk import aws_ec2 as ec2
 
-def create_security_group(scope, vpc, name, ingress_rules):
-    sg = ec2.SecurityGroup(scope, name, vpc=vpc)
+def create_security_group(scope, vpc, config, name):
+    sg = ec2.SecurityGroup(
+        scope,
+        name,
+        vpc=vpc,
+        allow_all_outbound=True
+    )
 
-    for rule in ingress_rules:
+    for cidr in config["security"]["allowed_cidrs"]:
         sg.add_ingress_rule(
-            peer=ec2.Peer.any_ipv4(),
-            connection=ec2.Port.tcp(rule),
-            description=f"Allow port {rule}"
+            ec2.Peer.ipv4(cidr),
+            ec2.Port.tcp(3306)
         )
 
     return sg

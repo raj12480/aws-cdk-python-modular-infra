@@ -8,3 +8,12 @@ __pycache__
 # CDK asset staging directory
 .cdk.staging
 cdk.out
+
+__pycache__/
+*.pyc
+.venv/
+.env
+cdk.out/
+.idea/
+.vscode/
+node_modules/
